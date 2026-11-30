@@ -28,9 +28,9 @@
   var LIFF_ID = '2012294400-1oQm2T7j';
   var GAS = 'https://script.google.com/macros/s/AKfycbySulgi7ypfPprfdRxFDdK7TtqRlCdgWx5ASopADEPsvG-8z4pLjaDrTB5mMVqtRfGy1Q/exec';
   var CHAT = 'https://line.me/R/oaMessage/' + encodeURIComponent('@489vkarg') + '/';
-  // t = 대화창에 미리 채울 문구(랜딩에서 담은 시술). ?text= 말고 ?<문구> 형식이어야 한다
-  var PRE = new URLSearchParams(location.search).get('t');
-  if (PRE) CHAT += '?' + encodeURIComponent(PRE.slice(0, 500));
+  // 11/30 사용자: 미리 채운 문구(?<문구>)는 「보내기」 창이 떠서, 내리면 빈 대화창만 남는다 → 문구 없이 대화창을 바로 연다.
+  // 랜딩에서 담은 시술(t)은 클릭 기록의 url 칸에 「lp | t」로 남겨 상담사가 시트에서 본다.
+  var PRE = new URLSearchParams(location.search).get('t') || '';
 
   var btn = document.getElementById('btn');
   btn.href = CHAT;
@@ -56,7 +56,7 @@
       idToken: liff.getIDToken(),
       cid: q.get('cid') || newCid(),
       fbclid: q.get('fbclid') || '', fbp: q.get('fbp') || '', fbc: q.get('fbc') || '',
-      ua: navigator.userAgent, url: q.get('lp') || 'liff'
+      ua: navigator.userAgent, url: (q.get('lp') || 'liff') + (PRE ? ' | ' + PRE.slice(0, 300) : '')
     };
     // 웹앱 응답(2~3초)을 기다리지 않는다: sendBeacon은 페이지를 떠나도 전송이 이어진다
     var data = JSON.stringify(body), sent = false;
