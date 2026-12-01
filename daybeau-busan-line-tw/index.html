@@ -26,7 +26,7 @@
   // 랜딩 버튼 → https://liff.line.me/<LIFF_ID>?cid=..&fbclid=..&fbp=..&fbc=..
   // 여기서 라인 로그인 ID 토큰을 웹앱에 보내 "이 라인 사용자 = 이 광고 클릭"을 묶고, 바로 상담 대화창을 연다.
   var LIFF_ID = '2012885949-LLK5kSkF';
-  var GAS = '__BUSAN_GAS_URL__';
+  var GAS = 'https://script.google.com/macros/s/AKfycbzFDLtkz3x5JRnAPis0JZG4rspXAf9jK_RfH_HVBj2VtSGmkES8HqdoaXmBHiry-BcZuQ/exec';
   var CHAT = 'https://line.me/R/oaMessage/' + encodeURIComponent('@910inung') + '/';
   // t = 대화창에 미리 채울 문구(랜딩에서 고른 상품). ?text= 말고 ?<문구> 형식이어야 한다
   var PRE = new URLSearchParams(location.search).get('t');
