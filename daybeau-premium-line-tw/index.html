@@ -29,7 +29,8 @@
   var GAS = 'https://script.google.com/macros/s/AKfycbwP_3JlD24LQF6R2mpIKU3eIqBOx3l89HESfdwH0UZ7fQ_ORAMVd02da_e8yu93iRbiaw/exec';
   var CHAT = 'https://line.me/R/oaMessage/' + encodeURIComponent('@daybeaumd_luxe_tw') + '/';
   // t = 대화창에 미리 채울 문구(랜딩에서 고른 상품). ?text= 말고 ?<문구> 형식이어야 한다
-  var PRE = new URLSearchParams(location.search).get('t');
+  // t가 없으면(광고 직행) 기본 문구를 채운다 — 고객은 전송만 누르면 된다(12/10 사용자)
+  var PRE = new URLSearchParams(location.search).get('t') || '你好，我想諮詢明洞璀璨苑12月優惠價格。';
   if (PRE) CHAT += '?' + encodeURIComponent(PRE.slice(0, 200));
 
   var btn = document.getElementById('btn');
