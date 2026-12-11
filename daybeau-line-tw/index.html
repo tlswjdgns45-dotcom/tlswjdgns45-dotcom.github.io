@@ -55,7 +55,7 @@
     if (/^https?:/.test(lp)) return lp.slice(0, 800);
     try {
       var u = new URL(location.href);
-      ['code', 'state', 'liffClientId', 'liffRedirectUri', 'liff.state', 'liff.referrer', 'error', 'error_description'].forEach(function (k) { u.searchParams.delete(k); });
+      ['code', 'state', 'access_token', 'id_token', 'liffClientId', 'liffRedirectUri', 'liff.state', 'liff.referrer', 'error', 'error_description'].forEach(function (k) { u.searchParams.delete(k); });
       u.hash = '';
       if (lp) u.searchParams.set('lp', lp);
       return u.toString().slice(0, 500);
