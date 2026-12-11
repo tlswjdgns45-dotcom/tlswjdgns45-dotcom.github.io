@@ -49,6 +49,19 @@
     return s;
   }
 
+  // 2026-12-11: lp(랜딩 전체 주소)가 없거나 예전 'direct'면 이 페이지 주소(utm·fbclid 포함)를 남긴다. 로그인 값(code·state·access_token)은 지운다.
+  function pageUrl(q) {
+    var lp = q.get('lp') || '';
+    if (/^https?:/.test(lp)) return lp.slice(0, 800);
+    try {
+      var u = new URL(location.href);
+      ['code', 'state', 'access_token', 'id_token', 'liffClientId', 'liffRedirectUri', 'liff.state', 'liff.referrer', 'error', 'error_description'].forEach(function (k) { u.searchParams.delete(k); });
+      u.hash = '';
+      if (lp) u.searchParams.set('lp', lp);
+      return u.toString().slice(0, 500);
+    } catch (e) { return lp || 'liff'; }
+  }
+
   liff.init({ liffId: LIFF_ID }).then(function () {
     if (!liff.isLoggedIn()) { liff.login({ redirectUri: location.href }); return; }
     var q = new URLSearchParams(location.search);
@@ -56,7 +69,7 @@
       idToken: liff.getIDToken(),
       cid: q.get('cid') || newCid(),
       fbclid: q.get('fbclid') || '', fbp: q.get('fbp') || '', fbc: q.get('fbc') || '',
-      ua: navigator.userAgent, url: q.get('lp') || 'liff'
+      ua: navigator.userAgent, url: pageUrl(q)
     };
     // 웹앱 응답(2~3초)을 기다리지 않는다: sendBeacon은 페이지를 떠나도 전송이 이어진다
     var data = JSON.stringify(body), sent = false;
